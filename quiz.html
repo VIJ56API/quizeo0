@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizo Pro — Quiz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-name">Quizo Pro</span>
+    </a>
+    <div class="navbar-right">
+      <div class="navbar-user">
+        <div class="avatar" id="navAvatar">S</div>
+        <span class="navbar-user-name" id="navUsername">User</span>
+      </div>
+      <button class="btn-ghost" onclick="logout()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="quiz-page">
+
+      <!-- Progress -->
+      <div class="animate-fadeIn">
+        <div class="quiz-progress-header">
+          <span class="quiz-progress-label" id="progressLabel">Question 1 of 10</span>
+          <span class="quiz-progress-count" id="progressCount">1/10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card animate-scaleIn" id="questionCard">
+        <div class="question-meta">
+          <span class="question-number" id="questionNumber">Q1</span>
+          <span class="question-lang-tag" id="questionLang">JavaScript</span>
+        </div>
+        <div class="question-text" id="questionText">Loading question…</div>
+        <div class="options-list" id="optionsList">
+          <!-- Options injected by quiz.js -->
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="quiz-footer animate-fadeIn delay-2">
+        <div class="quiz-score-live" id="liveScore">Score: <span>0</span></div>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+          Next Question →
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/quiz.js"></script>
+  <script>initQuiz();</script>
+</body>
+</html>

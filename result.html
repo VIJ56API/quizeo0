@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizo Pro — Results</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="navbar-brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span class="logo-name">Quizo Pro</span>
+    </a>
+    <div class="navbar-right">
+      <div class="navbar-user">
+        <div class="avatar" id="navAvatar">S</div>
+        <span class="navbar-user-name" id="navUsername">User</span>
+      </div>
+      <button class="btn-ghost" onclick="logout()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="result-page">
+
+      <div class="result-card animate-scaleIn">
+
+        <!-- Header -->
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <h2 class="result-title" id="resultTitle">Outstanding!</h2>
+        <p class="result-subtitle" id="resultSubtitle">You absolutely nailed it!</p>
+
+        <!-- Language Tag -->
+        <div style="margin-bottom:var(--space-6)">
+          <span class="badge badge-blue" id="resultLang">JavaScript Quiz</span>
+        </div>
+
+        <!-- Score Ring -->
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="var(--clr-primary)"/>
+                <stop offset="100%" stop-color="var(--clr-sky-light)"/>
+              </linearGradient>
+            </defs>
+            <circle class="score-ring-bg"   cx="60" cy="60" r="54"/>
+            <circle class="score-ring-fill" cx="60" cy="60" r="54" id="scoreRingFill"
+              style="stroke-dasharray:339;stroke-dashoffset:339;transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)"/>
+          </svg>
+          <div class="score-ring-text">
+            <span class="score-percent" id="percentDisplay">0%</span>
+            <span class="score-percent-label">Score</span>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="result-stat-val" id="statTotal">10</div>
+            <div class="result-stat-lbl">Total</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-val green" id="statCorrect">8</div>
+            <div class="result-stat-lbl">Correct</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-val red" id="statWrong">2</div>
+            <div class="result-stat-lbl">Wrong</div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="result-actions">
+          <button class="btn btn-primary btn-full" onclick="restartQuiz()" style="font-size:1rem;padding:16px;">
+            🔄 Try Another Quiz
+          </button>
+          <a href="dashboard.html" class="btn btn-outline btn-full">
+            ← Back to Dashboard
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/result.js"></script>
+  <script>initResult();</script>
+</body>
+</html>

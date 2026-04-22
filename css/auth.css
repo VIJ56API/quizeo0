@@ -1,0 +1,156 @@
+/* ============================================================
+   auth.css — Login & Register Page Styles
+============================================================ */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Auth Grid Layout ───────────────────────────────────── */
+.auth-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 960px;
+  width: 100%;
+  min-height: 580px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--clr-border-light);
+}
+
+/* ── Left Panel (Decorative) ────────────────────────────── */
+.auth-panel {
+  background: linear-gradient(145deg, var(--clr-primary) 0%, var(--clr-sky) 100%);
+  padding: var(--space-12) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-panel::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.auth-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.auth-panel-content { position: relative; z-index: 1; }
+
+.auth-panel-logo {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-12);
+}
+.auth-panel-logo .icon-box {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.18);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(6px);
+}
+.auth-panel-logo .icon-box svg { width:24px; height:24px; fill:white; }
+.auth-panel-logo .app-name {
+  font-size: 1.3rem; font-weight: 800;
+  color: white; letter-spacing: -0.02em;
+}
+
+.auth-panel h2 {
+  font-size: 2rem; font-weight: 800;
+  color: white; line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-4);
+}
+.auth-panel p {
+  color: rgba(255,255,255,0.78);
+  font-size: 0.95rem; line-height: 1.7;
+}
+
+.auth-features { margin-top: var(--space-10); display:flex; flex-direction:column; gap:var(--space-4); }
+.auth-feature {
+  display: flex; align-items: center; gap: var(--space-3);
+  color: rgba(255,255,255,0.88);
+  font-size: 0.88rem; font-weight: 500;
+}
+.auth-feature-icon {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.15);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.auth-panel-footer {
+  position: relative; z-index: 1;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.78rem;
+}
+
+/* ── Right Panel (Form) ─────────────────────────────────── */
+.auth-form-panel {
+  background: var(--clr-white);
+  padding: var(--space-12) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form-header { margin-bottom: var(--space-8); }
+.auth-form-header h3 {
+  font-size: 1.6rem; font-weight: 800;
+  color: var(--clr-text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+.auth-form-header p {
+  color: var(--clr-text-muted);
+  font-size: 0.9rem;
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 0; }
+
+.input-wrapper { position: relative; }
+.input-icon {
+  position: absolute;
+  left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--clr-text-light);
+  pointer-events: none;
+  transition: var(--transition-fast);
+}
+.input-icon svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
+.form-input.with-icon { padding-left: 42px; }
+.input-wrapper:focus-within .input-icon { color: var(--clr-primary); }
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: var(--space-6);
+  font-size: 0.88rem;
+  color: var(--clr-text-muted);
+}
+.auth-footer-link a { font-weight: 600; color: var(--clr-primary); }
+.auth-footer-link a:hover { text-decoration: underline; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media(max-width: 768px) {
+  .auth-container { grid-template-columns: 1fr; }
+  .auth-panel { display: none; }
+  .auth-form-panel { padding: var(--space-10) var(--space-6); }
+}
