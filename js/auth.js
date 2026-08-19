@@ -91,7 +91,7 @@ function initLogin() {
 
   // Seed a demo user if none exist
   if (Storage.getUsers().length === 0) {
-    Storage.saveUser({ username: 'Surya', email: 'surya@gmail.com', password: '123456' });
+    Storage.saveUser({ username: 'Surya', email: 'Demo@gmail.com', password: '123456' });
   }
 
   const form    = document.getElementById('loginForm');
